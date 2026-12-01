@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bierlan · 我的大学之旅</title>
+<meta name="description" content="Bierlan 的个人主页。大学记录、项目作品、目标与进度。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b4532a'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Georgia,serif' fill='%23f6f1e9' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --paper:#f6f1e9;
+    --paper-2:#efe7db;
+    --ink:#1c1917;
+    --ink-soft:#57504a;
+    --rule:#d9cfc0;
+    --accent:#b4532a;
+    --accent-soft:#e8d3c6;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#15130f;
+      --paper-2:#1d1a16;
+      --ink:#f2ece2;
+      --ink-soft:#b6aa9c;
+      --rule:#332d26;
+      --accent:#e08a5f;
+      --accent-soft:#3a2a21;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 600px at 85% -10%, var(--accent-soft) 0%, transparent 60%),
+      var(--paper);
+    color:var(--ink);
+    font-family:Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+  a{color:inherit}
+
+  header.top{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:26px 0;border-bottom:1px solid var(--rule);
+  }
+  .mark{
+    font-family:Georgia,"Songti SC",serif;font-size:19px;letter-spacing:.04em;
+    text-decoration:none;font-weight:600;
+  }
+  .mark span{color:var(--accent)}
+  nav{display:flex;gap:26px;font-size:14px}
+  nav a{text-decoration:none;color:var(--ink-soft);transition:color .2s}
+  nav a:hover{color:var(--accent)}
+
+  .hero{padding:88px 0 72px;display:grid;grid-template-columns:1.6fr 1fr;gap:56px;align-items:end}
+  .kicker{
+    margin:0 0 18px;font-size:12px;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--accent);font-weight:600;
+  }
+  h1{
+    margin:0;font-family:Georgia,"Songti SC","STSong",serif;
+    font-size:clamp(48px,8vw,92px);line-height:1.02;letter-spacing:-.02em;font-weight:600;
+  }
+  .lede{margin:22px 0 0;font-size:clamp(18px,2.2vw,22px);color:var(--ink)}
+  .sub{margin:10px 0 0;max-width:34em;color:var(--ink-soft);font-size:15px}
+
+  .status{
+    border-left:2px solid var(--accent);padding:4px 0 4px 20px;
+    display:flex;flex-direction:column;gap:14px;
+  }
+  .status div{font-size:14px;color:var(--ink-soft)}
+  .status b{display:block;color:var(--ink);font-size:15px;font-weight:600;margin-bottom:2px}
+
+  section{padding:64px 0;border-top:1px solid var(--rule)}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:34px}
+  h2{
+    margin:0;font-family:Georgia,"Songti SC","STSong",serif;font-weight:600;
+    font-size:clamp(26px,3.4vw,36px);letter-spacing:-.01em;
+  }
+  .sec-head span{font-size:13px;color:var(--ink-soft);letter-spacing:.14em;text-transform:uppercase}
+
+  .about p{margin:0 0 16px;max-width:42em;color:var(--ink-soft)}
+  .about strong{color:var(--ink);font-weight:600}
+
+  .timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}
+  .stage{background:var(--paper);padding:24px 22px}
+  .stage h3{margin:0 0 6px;font-size:16px;font-weight:600}
+  .stage .tag{
+    display:inline-block;font-size:11px;letter-spacing:.12em;color:var(--accent);
+    border:1px solid var(--accent);padding:2px 8px;border-radius:999px;margin-bottom:12px;
+  }
+  .stage.now{background:var(--paper-2)}
+  .stage p{margin:0;font-size:14px;color:var(--ink-soft)}
+
+  .goals{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+  .goals li{
+    display:grid;grid-template-columns:44px 1fr;gap:18px;align-items:baseline;
+    padding:18px 4px;border-bottom:1px solid var(--rule);
+  }
+  .goals li:last-child{border-bottom:0}
+  .goals .n{font-family:Georgia,serif;color:var(--accent);font-size:15px}
+  .goals .t{font-size:17px}
+  .goals .d{grid-column:2;color:var(--ink-soft);font-size:14px;margin-top:-6px}
+
+  .award{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+  .award time{font-size:13px;color:var(--ink-soft);letter-spacing:.06em}
+  .award p{margin:0;font-size:19px}
+
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .card{
+    border:1px solid var(--rule);background:var(--paper);padding:24px 22px;
+    display:flex;flex-direction:column;gap:10px;text-decoration:none;
+    transition:border-color .2s, transform .2s;
+  }
+  .card:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .card h3{margin:0;font-size:17px;font-weight:600;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .card h3 em{font-style:normal;font-size:12px;color:var(--ink-soft);letter-spacing:.06em}
+  .card p{margin:0;font-size:14px;color:var(--ink-soft)}
+  .meta{display:flex;gap:14px;font-size:12px;color:var(--ink-soft);letter-spacing:.05em}
+  .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:6px;vertical-align:1px}
+
+  footer{border-top:1px solid var(--rule);padding:34px 0 54px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--ink-soft)}
+  footer a{text-decoration:none;color:var(--ink);border-bottom:1px solid var(--rule)}
+  footer a:hover{color:var(--accent);border-color:var(--accent)}
+
+  @media (max-width:820px){
+    .hero{grid-template-columns:1fr;gap:36px;padding:56px 0 48px}
+    .timeline{grid-template-columns:1fr}
+    .cards{grid-template-columns:1fr}
+    nav{gap:18px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <a class="mark" href="./">Bierlan<span>.</span></a>
+    <nav>
+      <a href="#about">关于</a>
+      <a href="#path">进度</a>
+      <a href="#work">作品</a>
+      <a href="https://github.com/hhoneypot0-ui" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <section class="hero" style="border-top:0">
+    <div>
+      <p class="kicker">Personal Homepage</p>
+      <h1>Bierlan</h1>
+      <p class="lede">大学生，写代码，也记生活。</p>
+      <p class="sub">这里记录我的大学阶段：学过的东西、做过的项目、拿过的奖，还有接下来想做的事。</p>
+    </div>
+    <div class="status">
+      <div><b>目前在读</b>大一</div>
+      <div><b>在准备</b>专转本 · 江苏</div>
+      <div><b>在做</b>Android 工具与桌面自动化</div>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <div class="sec-head"><h2>关于我</h2><span>About</span></div>
+    <p>现在读大一，方向是技术。课堂上跟着进度走，课后自己折腾项目，多数时间花在 Android 工具、自动化脚本和一点网页上。</p>
+    <p>我的判断标准很简单，一个东西做完要能真跑起来，能给自己或身边的人省事，才算数。<strong>目标是把一门核心技术学扎实，同时把专转本拿下。</strong></p>
+  </section>
+
+  <section id="path">
+    <div class="sec-head"><h2>大学进度</h2><span>Timeline</span></div>
+    <div class="timeline">
+      <div class="stage now">
+        <span class="tag">进行中</span>
+        <h3>大一</h3>
+        <p>职业生涯规划大赛拿到一等奖，开始系统写代码，把项目从想法推到能用。</p>
+      </div>
+      <div class="stage">
+        <span class="tag">计划</span>
+        <h3>大二</h3>
+        <p>打牢基础和专业课，做一两个完整度高的项目，把工程习惯养出来。</p>
+      </div>
+      <div class="stage">
+        <span class="tag">计划</span>
+        <h3>大三</h3>
+        <p>专转本备考，同时争取一份心仪的实习，把学的东西放到真实场景里验证。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="goals">
+    <div class="sec-head"><h2>三个目标</h2><span>Goals</span></div>
+    <ul class="goals">
+      <li><span class="n">01</span><span class="t">掌握一门核心技术</span><span class="d">能独立从零做出完整可用的东西，而不只是会调库。</span></li>
+      <li><span class="n">02</span><span class="t">专转本上岸苏科大</span><span class="d">把考试科目拆成阶段任务，按计划推进。</span></li>
+      <li><span class="n">03</span><span class="t">拿到心仪的实习 Offer</span><span class="d">用项目说话，先有作品再谈机会。</span></li>
+    </ul>
+  </section>
+
+  <section id="awards">
+    <div class="sec-head"><h2>奖项</h2><span>Awards</span></div>
+    <div class="award">
+      <time>2026 · 大一上</time>
+      <p>职业生涯规划大赛 一等奖</p>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="sec-head"><h2>作品</h2><span>Projects</span></div>
+    <div class="cards">
+      <a class="card" href="https://github.com/hhoneypot0-ui/qiangdan" target="_blank" rel="noopener">
+        <h3>qiangdan <em>Android · Smali</em></h3>
+        <p>校园互助自动抢单工具。自动刷新，截图识别蓝色抢单按钮并下单，支持关键词与屏蔽词过滤，接满自动停。</p>
+        <div class="meta"><span><span class="dot"></span>1 star</span></div>
+      </a>
+      <a class="card" href="https://github.com/hhoneypot0-ui/soda-ad-auto" target="_blank" rel="noopener">
+        <h3>soda-ad-auto <em>Python</em></h3>
+        <p>汽水音乐看广告攒免费听天数的桌面自动化助手，无控制台窗口，ADB 加 OCR 自恢复运行。</p>
+        <div class="meta"><span><span class="dot"></span>3 stars</span></div>
+      </a>
+      <a class="card" href="https://github.com/hhoneypot0-ui/HandLink" target="_blank" rel="noopener">
+        <h3>HandLink <em>Kotlin</em></h3>
+        <p>牵手远程，两台手机一块屏幕。给异地情侣用的远程互看与互控应用。</p>
+        <div class="meta"><span><span class="dot"></span>2 stars</span></div>
+      </a>
+      <a class="card" href="https://github.com/hhoneypot0-ui/vane" target="_blank" rel="noopener">
+        <h3>vane <em>Java</em></h3>
+        <p>一个 App 顶掉浏览器、代理、拦截、AI 四个客户端。无账号，无遥测。</p>
+        <div class="meta"><span><span class="dot"></span>2 stars</span></div>
+      </a>
+      <a class="card" href="https://github.com/hhoneypot0-ui/Whisper" target="_blank" rel="noopener">
+        <h3>Whisper <em>HTML</em></h3>
+        <p>给几个熟人用的自托管聊天应用。文字、群组、动态、语音、文件，全在自己的服务器上。</p>
+        <div class="meta"><span><span class="dot"></span>2 stars</span></div>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Bierlan</span>
+    <a href="https://github.com/hhoneypot0-ui" target="_blank" rel="noopener">github.com/hhoneypot0-ui</a>
+  </footer>
+
+</div>
+</body>
+</html>
