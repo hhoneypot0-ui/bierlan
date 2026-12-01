@@ -5,14 +5,9 @@
       <stop offset="0.55" stop-color="#4d5cf0"/>
       <stop offset="1" stop-color="#2f3ba8"/>
     </linearGradient>
-    <radialGradient id="glow" cx="0.25" cy="0.18" r="0.9">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0.35"/>
-      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
-    </radialGradient>
   </defs>
   <rect width="64" height="64" rx="17" fill="url(#bg)"/>
-  <rect width="64" height="64" rx="17" fill="url(#glow)"/>
-  <path d="M23 17v30M23 17h13.5a7.5 7.5 0 0 1 0 15H27M27 32h11.5a7.5 7.5 0 0 1 0 15H23"
-        fill="none" stroke="#ffffff" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="47.5" cy="47.5" r="3.2" fill="#b9f24c"/>
+  <path d="M13 45 L25 27 L33 39 L40 30 L51 45"
+        fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="44" cy="20" r="4" fill="#b9f24c"/>
 </svg>
