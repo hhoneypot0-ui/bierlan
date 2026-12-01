@@ -100,7 +100,7 @@
 
   aside{display:grid;gap:24px}
   .profile{text-align:center;padding-top:34px}
-  .avatar{width:96px;height:96px;margin:0 auto 14px;border-radius:50%;background:linear-gradient(135deg,#4d6bfe,#9db1ff);color:#fff;display:grid;place-items:center;font-family:Georgia,serif;font-size:40px;box-shadow:0 10px 24px rgba(77,107,254,.28)}
+  .avatar{width:96px;height:96px;margin:0 auto 14px;border-radius:50%;object-fit:cover;display:block;background:#e8edf7;border:3px solid #fff;box-shadow:0 10px 24px rgba(77,107,254,.22)}
   .profile h3{margin:0;font-size:20px}
   .profile .sig{color:var(--muted);font-size:13px;margin:4px 0 18px}
   .facts{list-style:none;margin:0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;gap:10px;text-align:left}
@@ -233,7 +233,7 @@
 
   <aside>
     <div class="card profile reveal">
-      <div class="avatar">B</div>
+      <img class="avatar" src="assets/avatar.png" alt="Bierlan 的头像" width="96" height="96">
       <h3>Bierlan</h3>
       <p class="sig">写代码，做工具</p>
       <ul class="facts">
